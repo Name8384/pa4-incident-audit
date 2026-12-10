@@ -1,5 +1,11 @@
 # Incident Audit
 
+## Optional
+
+R1 (Nagios): The Seed check was not correctly reading the seed in the JSON text. Fixed this by adding quotation marks around "seed": 26 so the program treats it as one piece of text.
+
+R2 (Elasticsearch): The NDJSON file was missing a newline at the end. Fixed this by adding the required final newline.
+
 ## Fault 1: Uptime calculation 
 
 Symptom: The problem was that the uptime calculation was not correctly handling a system with zero devices. 
