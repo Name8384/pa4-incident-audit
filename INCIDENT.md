@@ -1,11 +1,5 @@
 # Incident Audit
 
-## Optional
-
-R1 (Nagios): The Seed check was not correctly reading the seed in the JSON text. Fixed this by adding quotation marks around "seed": 26 so the program treats it as one piece of text.
-
-R2 (Elasticsearch): The NDJSON file was missing a newline at the end. Fixed this by adding the required final newline.
-
 ## Fault 1: Uptime calculation 
 
 Symptom: The problem was that the uptime calculation was not correctly handling a system with zero devices. 
@@ -86,3 +80,9 @@ Cause: The pkill command  would stop the server and could also accidentally stop
 Fix: Changed server.py to [s]erver.py in the command so it only matches the server process. Also added || true so the restart can continue even if the server is not already running. Fixed ansible: site.yml
 
 Prevent: Be more careful when using commands that stop running programs to make sure they don't accidentally stop the wrong process.
+
+## Optional
+
+R1 (Nagios): The Seed check was not correctly reading the seed in the JSON text. Fixed this by adding quotation marks around "seed": 26 so the program treats it as one piece of text.
+
+R2 (Elasticsearch): The NDJSON file was missing a newline at the end. Fixed this by adding the required final newline.
